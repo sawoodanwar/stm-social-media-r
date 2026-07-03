@@ -9,13 +9,23 @@
 
 This repository provides a **fully reproducible R workflow** for topic modeling on social media text using the `stm` (Structural Topic Model) package. It is designed for computational communication researchers who want a clean, documented pipeline from raw text to interpretable topics — including preprocessing, DFM construction, model fitting, topic inspection, and visualization.
 
-This project complements and extends methods used in the PhD thesis research of **Sawood Anwar** on Facebook Reactions and COVID-19 news engagement in India.
+This project complements and extends methods used in the **PhD thesis** of Sawood Anwar on Facebook Reactions and COVID-19 news engagement in India.
 
-> **Related Projects:**
-> - 🦠 [facebook-reactions-covid19-india](https://github.com/sawoodanwar/facebook-reactions-covid19-india) — PhD thesis project
-> - 💬 [sentiment-lexicon-comparison](https://github.com/sawoodanwar/sentiment-lexicon-comparison) — Lexicon-based sentiment toolkit
-> - 📊 [meta-content-analysis](https://github.com/sawoodanwar/meta-content-analysis) — Meta platform content analysis
-> - 🗳️ [reddit-political-misinfo-coding](https://github.com/sawoodanwar/reddit-political-misinfo-coding) — Reddit manual coding project
+---
+
+## 🔗 Related Projects
+
+| Repository | Description |
+|---|---|
+| 🦠 [facebook-reactions-covid19-india](https://github.com/sawoodanwar/facebook-reactions-covid19-india) | PhD thesis project |
+| ⏱️ [timeseries-facebook-engagement-r](https://github.com/sawoodanwar/timeseries-facebook-engagement-r) | Time-series toolkit: general, COVID-19 extension & misinfo spike detection |
+| 💬 [sentiment-lexicon-comparison](https://github.com/sawoodanwar/sentiment-lexicon-comparison) | AFINN, Bing, NRC lexicon comparison in R |
+| 📊 [meta-content-analysis](https://github.com/sawoodanwar/meta-content-analysis) | Facebook & Instagram health misinformation analysis |
+| 🗳️ [reddit-political-misinfo-coding](https://github.com/sawoodanwar/reddit-political-misinfo-coding) | Reddit political communication manual coding project |
+| 🔄 [cross-platform-engagement-analysis](https://github.com/sawoodanwar/cross-platform-engagement-analysis) | Unified cross-platform engagement framework (FB, IG, Reddit) |
+| 🔴 [disinformation-detection-ml](https://github.com/sawoodanwar/disinformation-detection-ml) | ML classifier for disinformation detection in news posts |
+| 🟣 [nlp-news-classification-r](https://github.com/sawoodanwar/nlp-news-classification-r) | Supervised NLP news classification by topic & credibility |
+| 🟢 [crowdtangle-meta-api-workflow](https://github.com/sawoodanwar/crowdtangle-meta-api-workflow) | Academic data collection pipeline: CrowdTangle & Meta API |
 
 ---
 
@@ -58,9 +68,9 @@ stm-social-media-r/
 │   ├── figures/              # Topic visualizations
 │   └── tables/
 │       ├── topic_info.csv      # Topic labels and top terms
-│       └── documents_with_topics.csv  # Doc-topic assignments
-├── notebooks/              # R Markdown workflows
-├── environment/            # Package installation scripts
+│       └── documents_with_topics.csv
+├── notebooks/
+├── environment/
 ├── .gitignore
 ├── README.md
 └── LICENSE
@@ -70,38 +80,17 @@ stm-social-media-r/
 
 ## Quick Start
 
-### 1. Clone the repository
 ```bash
 git clone https://github.com/sawoodanwar/stm-social-media-r.git
 cd stm-social-media-r
 ```
 
-### 2. Install required packages
 ```r
-install.packages(c(
-  "stm", "quanteda", "tidyverse", "tidytext",
-  "ggplot2", "lubridate"
-))
-```
-
-### 3. Run the main workflow
-```r
+install.packages(c("stm", "quanteda", "tidyverse", "tidytext", "ggplot2", "lubridate"))
 source("scripts/R/01_preprocessing.R")
 source("scripts/R/02_stm_model.R")
 source("scripts/R/03_visualization.R")
 ```
-
----
-
-## Example Workflow
-
-1. Load sample posts from `data/sample/sample_posts.csv`
-2. Clean and tokenize text with `quanteda`
-3. Build a document-feature matrix (DFM)
-4. Run `searchK()` to evaluate optimal topic count
-5. Fit STM model with prevalence covariates (e.g., platform, date)
-6. Inspect topics with `labelTopics()`
-7. Export results to `results/tables/`
 
 ---
 
@@ -119,27 +108,20 @@ source("scripts/R/03_visualization.R")
 - Add sentiment-by-topic analysis using `sentimentr`
 - Add temporal topic evolution analysis
 - Integrate transformer embeddings via `text` / `reticulate`
-- Adapt pipeline for multilingual social media datasets
 
 ---
 
 ## Author
 
-**Sawood Anwar**
-PhD in Humanities (Text and Communication Sciences) — defended 22 September 2025
-University of Urbino Carlo Bo, Italy
-Supervisor: Prof. Fabio Giglietto | Co-Supervisor: Prof. Giovanni Boccia Artieri
+**Sawood Anwar** — PhD in Humanities (Text and Communication Sciences), defended 22 September 2025
+University of Urbino Carlo Bo | Supervisor: Prof. Fabio Giglietto | Co-Supervisor: Prof. Giovanni Boccia Artieri
 
-- 🔗 [GitHub](https://github.com/sawoodanwar)
-- 💼 [LinkedIn](https://www.linkedin.com/in/sawood-anwar/)
-- 🎓 [Google Scholar](https://scholar.google.com/citations?hl=en&user=GgsMu3sAAAAJ)
+- 🔗 [GitHub](https://github.com/sawoodanwar) | 💼 [LinkedIn](https://www.linkedin.com/in/sawood-anwar/) | 🎓 [Google Scholar](https://scholar.google.com/citations?hl=en&user=GgsMu3sAAAAJ)
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
-
----
+MIT License. See [LICENSE](LICENSE).
 
 *Keywords: Structural Topic Model, STM, Topic Modeling, Social Media Text Analysis, R, NLP, Computational Communication*
