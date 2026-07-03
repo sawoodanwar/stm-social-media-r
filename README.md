@@ -1,36 +1,72 @@
-# Topic Modeling for Social Media Text Analysis (R)
+# STM-Based Topic Modeling for Social Media Text in R
 
-A reproducible R workflow for topic modeling on social media text using the `stm` (Structural Topic Model) package, with embedding-based extensions via `text` and `reticulate`.
+[![Language: R](https://img.shields.io/badge/Language-R-276DC3?style=flat&logo=r&logoColor=white)](https://www.r-project.org/)
+[![Method: STM](https://img.shields.io/badge/Method-Structural%20Topic%20Model-blueviolet?style=flat)](https://www.structuraltopicmodel.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Topics: NLP](https://img.shields.io/badge/Domain-NLP%20%7C%20Social%20Media-informational?style=flat)]()
 
 ## Overview
-This repository presents a public-safe R workflow for analyzing short-form social media text: preprocessing, document-term matrix construction, structural topic modeling, and topic interpretation. It complements the Python BERTopic repository and is built for R-based computational communication research.
 
-## Objectives
-- Preprocess social media text
-- Build document-feature matrices
-- Fit structural topic models (STM)
-- Inspect and label topics
-- Visualize topic prevalence
-- Export interpretable results
+This repository provides a **fully reproducible R workflow** for topic modeling on social media text using the `stm` (Structural Topic Model) package. It is designed for computational communication researchers who want a clean, documented pipeline from raw text to interpretable topics — including preprocessing, DFM construction, model fitting, topic inspection, and visualization.
 
-## Tools
-- R
-- quanteda
-- stm
-- tidytext
-- ggplot2
-- text (optional, for transformer embeddings via reticulate)
+This project complements and extends methods used in the PhD thesis research of **Sawood Anwar** on Facebook Reactions and COVID-19 news engagement in India.
+
+> **Related Projects:**
+> - 🦠 [facebook-reactions-covid19-india](https://github.com/sawoodanwar/facebook-reactions-covid19-india) — PhD thesis project
+> - 💬 [sentiment-lexicon-comparison](https://github.com/sawoodanwar/sentiment-lexicon-comparison) — Lexicon-based sentiment toolkit
+> - 📊 [meta-content-analysis](https://github.com/sawoodanwar/meta-content-analysis) — Meta platform content analysis
+> - 🗳️ [reddit-political-misinfo-coding](https://github.com/sawoodanwar/reddit-political-misinfo-coding) — Reddit manual coding project
+
+---
+
+## Research Objectives
+
+- Preprocess social media text for topic modeling
+- Build document-feature matrices (DFM) using `quanteda`
+- Fit Structural Topic Models (STM) with metadata covariates
+- Inspect and label topics using top terms and representative documents
+- Visualize topic prevalence and thematic structure
+- Export interpretable results for downstream analysis
+
+---
+
+## Methodology
+
+| Step | Tool/Package | Description |
+|---|---|---|
+| Text cleaning | `tidyverse`, `stringr` | Remove URLs, mentions, punctuation |
+| Tokenization | `quanteda`, `tidytext` | Tokenize, remove stopwords, build DFM |
+| Model fitting | `stm` | STM with prevalence covariates |
+| Topic search | `searchK()` | Evaluate optimal number of topics K |
+| Topic labeling | `labelTopics()` | Top terms + representative documents |
+| Visualization | `ggplot2` | Topic proportions and term plots |
+
+---
 
 ## Repository Structure
-- `data/sample/` - small public or synthetic sample data
-- `notebooks/` - R Markdown workflow notebooks
-- `scripts/R/` - reusable R scripts
-- `results/figures/` - topic plots and visuals
-- `results/tables/` - exported topic tables
-- `renv/` or `environment/` - dependency management files
 
-## Reproducibility
-This repository shares code, workflow structure, and sample data only. It does not include restricted datasets, private thesis materials, or sensitive social media data.
+```
+stm-social-media-r/
+├── data/
+│   └── sample/               # Sample or synthetic data
+├── scripts/
+│   └── R/
+│       ├── 01_preprocessing.R  # Text cleaning and DFM
+│       ├── 02_stm_model.R      # Model fitting and searchK
+│       └── 03_visualization.R  # Topic plots and exports
+├── results/
+│   ├── figures/              # Topic visualizations
+│   └── tables/
+│       ├── topic_info.csv      # Topic labels and top terms
+│       └── documents_with_topics.csv  # Doc-topic assignments
+├── notebooks/              # R Markdown workflows
+├── environment/            # Package installation scripts
+├── .gitignore
+├── README.md
+└── LICENSE
+```
+
+---
 
 ## Quick Start
 
@@ -40,47 +76,70 @@ git clone https://github.com/sawoodanwar/stm-social-media-r.git
 cd stm-social-media-r
 ```
 
-### 2. Restore the R environment
+### 2. Install required packages
 ```r
-install.packages("renv")
-renv::restore()
+install.packages(c(
+  "stm", "quanteda", "tidyverse", "tidytext",
+  "ggplot2", "lubridate"
+))
 ```
 
-### 3. Run the main script
+### 3. Run the main workflow
 ```r
-source("scripts/R/topic_model.R")
+source("scripts/R/01_preprocessing.R")
+source("scripts/R/02_stm_model.R")
+source("scripts/R/03_visualization.R")
 ```
 
-## Example workflow
+---
+
+## Example Workflow
+
 1. Load sample posts from `data/sample/sample_posts.csv`
 2. Clean and tokenize text with `quanteda`
-3. Build a document-feature matrix
-4. Fit an STM model with `stm`
-5. Save topic summaries to `results/tables/topic_info.csv`
+3. Build a document-feature matrix (DFM)
+4. Run `searchK()` to evaluate optimal topic count
+5. Fit STM model with prevalence covariates (e.g., platform, date)
+6. Inspect topics with `labelTopics()`
+7. Export results to `results/tables/`
 
-## Outputs
-Expected outputs include:
-- Topic summary tables
-- Top terms per topic
-- Topic prevalence plots
-- Representative documents per topic
+---
+
+## Expected Outputs
+
+- `results/tables/topic_info.csv` — Topic labels and top terms
+- `results/tables/documents_with_topics.csv` — Per-document topic probabilities
+- `results/figures/` — Topic proportion plots and term visualizations
+
+---
 
 ## Future Extensions
+
 - Compare STM with LDA (`topicmodels` package)
-- Add sentiment analysis by topic
-- Add temporal topic evolution
-- Integrate transformer embeddings via `text`/`reticulate`
-- Adapt pipeline for Facebook or news-comment datasets
+- Add sentiment-by-topic analysis using `sentimentr`
+- Add temporal topic evolution analysis
+- Integrate transformer embeddings via `text` / `reticulate`
+- Adapt pipeline for multilingual social media datasets
+
+---
 
 ## Author
-Sawood Anwar  
-PhD in Text and Communication Sciences  
-University of Urbino Carlo Bo
 
-## Links
-- GitHub Profile: https://github.com/sawoodanwar
-- LinkedIn: https://www.linkedin.com/in/sawood-anwar/
-- Google Scholar: https://scholar.google.com/citations?hl=en&user=GgsMu3sAAAAJ
+**Sawood Anwar**
+PhD in Humanities (Text and Communication Sciences) — defended 22 September 2025
+University of Urbino Carlo Bo, Italy
+Supervisor: Prof. Fabio Giglietto | Co-Supervisor: Prof. Giovanni Boccia Artieri
+
+- 🔗 [GitHub](https://github.com/sawoodanwar)
+- 💼 [LinkedIn](https://www.linkedin.com/in/sawood-anwar/)
+- 🎓 [Google Scholar](https://scholar.google.com/citations?hl=en&user=GgsMu3sAAAAJ)
+
+---
 
 ## License
-MIT License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+*Keywords: Structural Topic Model, STM, Topic Modeling, Social Media Text Analysis, R, NLP, Computational Communication*
