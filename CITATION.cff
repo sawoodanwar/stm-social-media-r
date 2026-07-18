@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this code or methodology, please cite as below."
+type: software
+title: "STM Social Media R: Structural Topic Model Pipeline for Social Media Text"
+abstract: >
+  A fully reproducible Structural Topic Model (STM) pipeline for social media corpora in R.
+  Covers corpus construction, document-feature matrix (DFM) building, searchK model selection,
+  prevalence covariate specification, estimateEffect inference, and publication-quality
+  ggplot2 visualisation. Developed by Sawood Anwar as part of doctoral research at the
+  University of Urbino Carlo Bo, Italy (2025).
+authors:
+  - family-names: Anwar
+    given-names: Sawood
+    orcid: "https://orcid.org/0009-0000-2819-9179"
+    affiliation: "University of Urbino Carlo Bo, Italy"
+    email: anwar1524@gmail.com
+contact:
+  - family-names: Anwar
+    given-names: Sawood
+    email: anwar1524@gmail.com
+    orcid: "https://orcid.org/0009-0000-2819-9179"
+repository-code: "https://github.com/sawoodanwar/stm-social-media-r"
+url: "https://sawoodanwar.github.io/"
+license: MIT
+version: "1.0.0"
+date-released: "2025-09-22"
+identifiers:
+  - type: doi
+    value: "10.3389/fsoc.2024.1379265"
+    description: "DOI of the associated peer-reviewed journal article (Frontiers in Sociology, 2024)"
+keywords:
+  - STM
+  - structural topic model
+  - topic modelling
+  - R
+  - social media
+  - NLP
+  - text analysis
+  - computational communication
+  - quanteda
+  - ggplot2
+  - reproducible research
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Anwar
+      given-names: Sawood
+      orcid: "https://orcid.org/0009-0000-2819-9179"
+    - family-names: Giglietto
+      given-names: Fabio
+  title: "Facebook Reactions as Emotional Indicators: Analyzing Public Engagement with COVID-19 Pandemic News on Indian Media Platforms During the Early Lockdown Phase"
+  journal: "Frontiers in Sociology"
+  volume: "9"
+  article-number: "1379265"
+  year: 2024
+  doi: "10.3389/fsoc.2024.1379265"
+  url: "https://doi.org/10.3389/fsoc.2024.1379265"
+  issn: "2297-7775"
